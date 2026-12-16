@@ -53,7 +53,7 @@ Reviews and variants: [reference/pet-bot-pcb-v2-1-review.md](reference/pet-bot-p
 ## Firmware
 [`firmware/PetBot_motor_encoder_test`](firmware/PetBot_motor_encoder_test/PetBot_motor_encoder_test.ino) is a motor and encoder bring-up sketch. **Never run on hardware.** `ENC_CPR` is a placeholder. Put the robot on a stand first: the self-test spins every motor.
 
-The voice pipeline is shared with Desk Buddy: see [../desk-buddy/README.md](../desk-buddy/README.md#voice-chatbot-planned-untested).
+The voice pipeline is shared with Desk Buddy: see the [Desk Buddy handoff](../desk-buddy/README.md#voice-chatbot-planned-untested).
 
 ## Still to design
 Pi to ESP32 protocol (USB serial is a candidate, with a motor-stop timeout), edge and obstacle stop that works without the Pi, chassis, load benchmark on the Pi.
