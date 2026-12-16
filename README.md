@@ -2,6 +2,10 @@
 
 This repository contains project documentation, assigned job profiles, hardware references and member-developed work for Garage@EEE enhancement projects.
 
+## Project handoffs
+
+Current state, blockers and next tasks for Pet Robot, More Tea and Desk Buddy are in [`handoffs/`](handoffs/README.md).
+
 ## What is GIP?
 
 **Garage-Initiated Projects (GIP)** is a structured project-development initiative where Garage members work on real Garage needs while gaining practical technical and project experience.
