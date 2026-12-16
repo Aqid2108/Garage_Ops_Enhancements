@@ -9,7 +9,7 @@ A Linorobot2-based ROS 2 robot with no LLM: SLAM and odometry, a destination pic
 - Frame: 2020 aluminium extrusion with PETG panels, mecanum wheels, RPLIDAR.
 - Motors: JGB37-520, 12 V, 178 rpm (1:56). Supplier reference figures: 0.65 A loaded, 2.4 A stall.
 - Compute: Jetson Orin Nano (own supply) and an ESP32-S3 controller linked by USB (micro-ROS).
-- Battery: 24 V rail from 18650 cells. A 6S Li-ion pack fits; 7S or 8S LiFePO4 would trip the 28 V cut-off.
+- Battery: 24 V rail from 18650 cells. A 6S Li-ion pack (25.2 V full) fits; 7S Li-ion (29.4 V) or 8S LiFePO4 (29.2 V) would trip the 28 V cut-off.
 
 ## What exists
 

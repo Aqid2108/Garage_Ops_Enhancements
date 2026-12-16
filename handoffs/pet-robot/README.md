@@ -11,7 +11,7 @@ A tabletop robot that recognises specific people by face and voice, moves withou
 - Role folders: [`talking-robot/`](../../talking-robot). Older hardware tables there may predate PCB v2.1.
 
 ## PCB v2.1 (KiCad 10, 100 x 100 mm)
-ESP32-S3-DevKitC-1 (N8R8), TCA9548A I2C mux, 2x TB6612FNG, MCP23017 (0x20) for 8 IR ports, 4 ultrasonic ports, AP63205 5 V / 2 A buck, AP2112K-3.3 for sensor 3V3, JST XH connectors. The Raspberry Pi is powered from the board's second barrel jack through a separate 5.1 V 5 A converter board, not from the onboard buck.
+ESP32-S3-DevKitC-1 (N8R8), TCA9548A I2C mux, 2x TB6612FNG, MCP23017 (0x20) for 8 IR ports, 4 ultrasonic ports, AP63205 5 V / 2 A buck, AP2112K-3.3 for sensor 3V3, JST XH connectors. The Raspberry Pi is not fed by the onboard buck. The second barrel jack (J2) passes the 12 V input straight through to a separate step-down board that makes 5.1 V 5 A for the Pi. **Never plug the Pi into J2 directly.**
 
 **The KiCad files are not on GitHub.** They are on the lead's laptop.
 
@@ -36,9 +36,10 @@ ESP32-S3-DevKitC-1 (N8R8), TCA9548A I2C mux, 2x TB6612FNG, MCP23017 (0x20) for 8
 | `PetRobot.kicad_pcb` | Re-placed layout with **no tracks** |
 | `PetRobot_routed.kicad_pcb` | Routed copy with GND pours: 1 unrouted, 24 DRC errors |
 | `PetRobot_routed_thermal.kicad_pcb` | Same with GND thermal reliefs: 9 starved-thermal errors, 2 missing GND links |
+| `PetRobot_routed_fixed.kicad_pcb` | **Latest.** No clearance, short, unconnected or thermal errors; 19 placement errors (17 courtyard, 2 U2 keepout). Tracks not checked by eye |
 | `PetRobot-backups\` | Only remaining copy of the routed 25 November board |
 
-**Do not order any of these.**
+**Do not order any of these.** Start from `PetRobot_routed_fixed`, after checking whether anything was edited in KiCad since it was written (16 December).
 
 Reviews and variants: [reference/pet-bot-pcb-v2-1-review.md](reference/pet-bot-pcb-v2-1-review.md), [reference/pet-bot-pcb-variants.md](reference/pet-bot-pcb-variants.md)
 
@@ -48,7 +49,8 @@ Reviews and variants: [reference/pet-bot-pcb-v2-1-review.md](reference/pet-bot-p
 3. Clear the U2 keepout hits and GND pour islands, then re-run DRC by hand.
 4. Move a 100 nF capacitor next to MCP23017 pins 9 and 10.
 5. No reverse-polarity protection; check USB against jack 5 V back-feed.
-6. Regenerate the JLCPCB BOM and CPL (they still list pin headers and the old J1).
+6. Widen the 12 V path from J1 to J2 to about 1.5 mm or use a pour: the Pi branch alone draws about 2.4 A at 12 V.
+7. Regenerate the JLCPCB BOM and CPL (they still list pin headers and the old J1).
 
 ## Firmware
 [`firmware/PetBot_motor_encoder_test`](firmware/PetBot_motor_encoder_test/PetBot_motor_encoder_test.ino) is a motor and encoder bring-up sketch. **Never run on hardware.** `ENC_CPR` is a placeholder. Put the robot on a stand first: the self-test spins every motor.
